@@ -44,6 +44,15 @@ def health():
 def model_info():
     return {**INFO, "model_name": MODEL_NAME, "model_version": MODEL_ID}
 
+# GET /predict: biar kalau dibuka lewat browser tidak muncul 405
+@app.get("/predict")
+def predict_info():
+    return {
+        "pesan": "Endpoint /predict aktif. Gunakan method POST dengan header x-api-key dan body JSON.",
+        "contoh_body": {"title": "", "text": "great game, love it"},
+        "status": "ok",
+    }
+
 @app.post("/predict", dependencies=[Depends(verify_key)])
 def predict(review: Review):
     # format input HARUS sama dengan saat training: "judul teks"
