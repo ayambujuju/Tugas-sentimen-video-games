@@ -4,3 +4,4 @@ scikit-learn==1.6.1
 joblib==1.6.0
 fastapi==0.141.1
 uvicorn==0.54.0
+mlflow-skinny==3.18.0
